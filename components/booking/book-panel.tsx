@@ -179,7 +179,7 @@ export function BookPanel({
 
       {desktop ? (
         <Dialog open={open} onOpenChange={onOpenChange}>
-          <DialogContent className="brutal z-[1001] max-h-[90vh] overflow-y-auto rounded-2xl ring-0 sm:max-w-md">
+          <DialogContent className="brutal max-h-[90vh] overflow-y-auto rounded-2xl ring-0 sm:max-w-md">
             <DialogHeader>
               <DialogTitle className="text-xl font-bold">{title}</DialogTitle>
               <DialogDescription>{desc}</DialogDescription>
@@ -189,7 +189,7 @@ export function BookPanel({
         </Dialog>
       ) : (
         <Sheet open={open} onOpenChange={onOpenChange}>
-          <SheetContent side="bottom" className="z-[1001] max-h-[92dvh] rounded-t-2xl border-t-2 border-black pb-[env(safe-area-inset-bottom)]">
+          <SheetContent side="bottom" className="max-h-[92dvh] rounded-t-2xl border-t-2 border-black pb-[env(safe-area-inset-bottom)]">
             <SheetHeader className="pb-0">
               <SheetTitle className="pr-8 text-xl font-bold">{title}</SheetTitle>
               <SheetDescription>{desc}</SheetDescription>
