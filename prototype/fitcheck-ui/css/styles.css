@@ -1,0 +1,23 @@
+*{min-width:0}
+body{overflow-x:clip}
+.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
+.ico{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-.125em}
+input,select{font-size:16px!important}
+:focus-visible{outline:2px solid #121212;outline-offset:2px;box-shadow:0 0 0 4px #D4FF00}
+.scrim{opacity:0;pointer-events:none;transition:opacity .25s}
+.open .scrim{opacity:1;pointer-events:auto}
+.overlay{visibility:hidden;transition:visibility 0s .32s}
+.overlay.open{visibility:visible;transition:none}
+.sheet{transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:768px){.sheet{transform:translateX(100%)}}
+.open .sheet{transform:none}
+.pop{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .22s,transform .22s}
+.open .pop{opacity:1;transform:none}
+#toast{transform:translate(-50%,160%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#toast.on{transform:translate(-50%,0)}
+.card-art svg{width:100%;height:100%;display:block}
+.lbl{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;text-transform:uppercase;color:#525252;margin-bottom:4px}
+.inp{width:100%;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid #121212;font-weight:600;min-height:44px}
+.inp:focus{outline:none;box-shadow:0 0 0 3px #D4FF00}
+.inp.bad{border-color:#b91c1c;box-shadow:0 0 0 3px #fecaca}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

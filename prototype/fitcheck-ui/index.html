@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitCheck</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{
+  fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','sans-serif'],mono:['"JetBrains Mono"','ui-monospace','monospace']},
+  colors:{stoneBg:'#F6F5F2',onyx:'#121212',volt:'#D4FF00',borderMuted:'#E2E0D8'}
+}}}
+</script>
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body class="bg-stoneBg text-onyx font-sans antialiased selection:bg-volt selection:text-onyx">
+
+<header class="sticky top-0 z-30 bg-stoneBg/95 backdrop-blur-md border-b border-onyx">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+    <button id="brand" class="flex items-center gap-2.5 shrink-0" aria-label="FITCHECK, reset filters">
+      <span class="px-2.5 py-1 rounded bg-onyx text-volt font-mono font-extrabold text-sm sm:text-base tracking-tighter">FITCHECK</span>
+      <span class="hidden sm:inline font-bold text-base tracking-tight"><span class="text-neutral-400 font-mono mr-1">//</span>Rent · Buy · Flex</span>
+    </button>
+    <label class="hidden md:block flex-1 max-w-md relative">
+      <span class="sr-only">Search</span>
+      <svg class="ico absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500"><use href="#i-search"/></svg>
+      <input data-search type="search" placeholder="Search Jordans, jackets, @handles, areas…" class="w-full pl-10 pr-4 py-2 bg-white border border-onyx rounded-xl font-medium placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-volt">
+    </label>
+    <div class="flex items-center gap-2">
+      <button id="apiBtn" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white border border-onyx font-bold text-xs sm:text-sm hover:bg-onyx hover:text-volt transition" aria-haspopup="dialog">
+        <svg class="ico"><use href="#i-code"/></svg><span>API Stack</span>
+      </button>
+      <button id="listBtn" class="flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-volt border border-onyx font-extrabold text-xs sm:text-sm shadow-[3px_3px_0_#121212] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_#121212] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition" aria-haspopup="dialog">
+        <svg class="ico"><use href="#i-plus"/></svg><span>List Your Fit</span>
+      </button>
+    </div>
+  </div>
+  <div class="md:hidden px-4 pb-3">
+    <label class="relative block">
+      <span class="sr-only">Search</span>
+      <svg class="ico absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500"><use href="#i-search"/></svg>
+      <input data-search type="search" placeholder="Search sneakers, fits, Bodakdev…" class="w-full pl-10 pr-4 py-2 bg-white border border-onyx rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-volt">
+    </label>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <section class="rounded-2xl bg-onyx text-white p-5 sm:p-8 shadow-[5px_5px_0_#D4FF00] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div class="max-w-2xl space-y-2.5">
+      <div class="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px] font-bold text-volt uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-volt animate-pulse"></span>Ahmedabad P2P closet network · 1-day rent or buy
+      </div>
+      <h1 class="text-[28px] sm:text-4xl font-extrabold tracking-tight leading-[1.1]">Wear hyped fits for 1 day. <span class="text-volt">Don't let your closet gather dust.</span></h1>
+      <p class="text-sm text-neutral-300 leading-relaxed max-w-xl">Borrow sneakers and streetwear from verified closets across <span class="text-white font-semibold">Bodakdev, Sindhu Bhavan, Navrangpura, Vastrapur &amp; Prahlad Nagar</span>. Pay a small daily rent plus a 100% refundable deposit, or buy outright and keep it forever.</p>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5 shrink-0 lg:w-60">
+      <div class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
+        <div class="font-mono text-[10px] uppercase text-neutral-400">1-day drops from</div>
+        <div id="minRent" class="font-mono text-lg sm:text-xl font-extrabold text-volt whitespace-nowrap">₹—/day</div>
+      </div>
+      <div class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
+        <div class="font-mono text-[10px] uppercase text-neutral-400">Deposit protection</div>
+        <div class="font-mono text-sm sm:text-base font-bold flex items-center gap-1.5 whitespace-nowrap"><svg class="ico text-volt"><use href="#i-shield"/></svg>100% refund</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-3">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div id="cats" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="Category"></div>
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-quick="today" aria-pressed="false" class="quick shrink-0 px-3 py-2 rounded-full font-mono text-[11px] font-bold border whitespace-nowrap flex items-center gap-1.5 transition"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Available Today</button>
+        <button data-quick="cheap" aria-pressed="false" class="quick shrink-0 px-3 py-2 rounded-full font-mono text-[11px] font-bold border whitespace-nowrap flex items-center gap-1.5 transition"><svg class="ico"><use href="#i-tag"/></svg>Under ₹400/day</button>
+      </div>
+    </div>
+    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+      <span id="count" aria-live="polite"></span>
+      <span class="hidden sm:inline">CLICK ANY FIT TO RENT OR BUY</span>
+    </div>
+  </section>
+
+  <section id="grid" class="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-5"></section>
+
+  <div id="empty" class="hidden rounded-2xl bg-white border border-onyx p-12 text-center space-y-3">
+    <div class="font-mono text-xl font-bold">0 DROPS</div>
+    <h3 class="text-lg font-extrabold">No matching fits right now</h3>
+    <p class="text-sm text-neutral-500 max-w-sm mx-auto">Clear your filters or search to see everything that's available.</p>
+    <button id="resetBtn" class="px-4 py-2.5 rounded-xl bg-onyx text-volt font-bold text-sm">Reset filters</button>
+  </div>
+  <p class="font-mono text-[11px] text-neutral-500">Sample listings for the Claude Code Build Day demo. Prices in INR.</p>
+</main>
+
+<div id="drawer" class="overlay fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="scrim absolute inset-0 bg-onyx/65" data-close></div>
+  <div class="sheet absolute bg-stoneBg border-onyx shadow-2xl flex flex-col inset-x-0 bottom-0 max-h-[92vh] rounded-t-2xl border-t md:inset-y-0 md:left-auto md:right-0 md:w-full md:max-w-lg md:max-h-none md:rounded-none md:border-t-0 md:border-l">
+    <div class="bg-stoneBg px-5 py-3.5 border-b border-onyx flex items-center justify-between rounded-t-2xl md:rounded-none">
+      <div class="flex items-center gap-2 font-mono text-[11px] font-bold">
+        <span id="dCat" class="px-2 py-0.5 rounded bg-onyx text-volt uppercase"></span>
+        <span id="dCond" class="px-2 py-0.5 rounded bg-white border border-borderMuted"></span>
+      </div>
+      <button data-close class="w-10 h-10 rounded-lg bg-white border border-onyx grid place-items-center hover:bg-volt transition" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="dBody" class="flex-1 overflow-y-auto"></div>
+    <div id="dFoot" class="p-5 bg-stoneBg border-t border-onyx"></div>
+  </div>
+</div>
+
+<div id="listModal" class="overlay fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+  <div class="scrim absolute inset-0 bg-onyx/65" data-close></div>
+  <div class="pop relative w-full sm:max-w-md bg-stoneBg border border-onyx rounded-t-2xl sm:rounded-2xl shadow-[6px_6px_0_#D4FF00] overflow-hidden">
+    <div class="px-5 py-4 bg-onyx text-white flex items-center justify-between">
+      <div>
+        <span class="font-mono text-[10px] text-volt uppercase tracking-widest">Monetize your closet</span>
+        <h3 id="lTitle" class="text-lg font-extrabold">List your fit or sneakers</h3>
+      </div>
+      <button data-close class="w-10 h-10 rounded-lg bg-white/10 hover:bg-volt hover:text-onyx grid place-items-center transition" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <form id="listForm" class="p-5 space-y-3.5 max-h-[78vh] overflow-y-auto" novalidate>
+      <div><label for="fTitle" class="lbl">Item title *</label><input id="fTitle" required maxlength="70" placeholder="e.g. Nike Dunk Low 'Grey Fog'" class="inp"></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label for="fCat" class="lbl">Category *</label><select id="fCat" class="inp"></select></div>
+        <div><label for="fSize" class="lbl">Size *</label><input id="fSize" required maxlength="8" list="sizes" value="UK 9" class="inp font-mono"><datalist id="sizes"><option>UK 7</option><option>UK 8</option><option>UK 9</option><option>UK 10</option><option>S</option><option>M</option><option>L</option><option>XL</option></datalist></div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label for="fArea" class="lbl">Neighborhood *</label><select id="fArea" class="inp"></select></div>
+        <div><label for="fHandle" class="lbl">Your handle *</label><input id="fHandle" required maxlength="24" value="@nullpointer.fits" class="inp font-mono"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <div><label for="fRent" class="lbl">Rent/day ₹</label><input id="fRent" type="number" inputmode="numeric" required min="99" max="5000" value="350" class="inp font-mono"></div>
+        <div><label for="fDep" class="lbl text-emerald-800">Deposit ₹</label><input id="fDep" type="number" inputmode="numeric" required min="0" max="100000" value="1500" class="inp font-mono bg-emerald-50 border-emerald-600"></div>
+        <div><label for="fBuy" class="lbl">Buyout ₹</label><input id="fBuy" type="number" inputmode="numeric" required min="99" max="500000" value="4800" class="inp font-mono"></div>
+      </div>
+      <div>
+        <label for="fImg" class="lbl">Image URL (optional)</label>
+        <input id="fImg" type="url" placeholder="https://… (blank = illustrated cover)" class="inp font-mono">
+        <div id="presets" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+      </div>
+      <p id="fErr" class="hidden text-sm font-semibold text-red-700"></p>
+      <button class="w-full py-3 rounded-xl bg-volt border border-onyx font-extrabold shadow-[3px_3px_0_#121212] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_#121212] transition">Publish drop to live feed →</button>
+    </form>
+  </div>
+</div>
+
+<div id="apiModal" class="overlay fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+  <div class="scrim absolute inset-0 bg-onyx/65" data-close></div>
+  <div class="pop relative w-full sm:max-w-lg bg-onyx text-white border border-onyx rounded-t-2xl sm:rounded-2xl shadow-[6px_6px_0_#D4FF00] max-h-[88vh] overflow-y-auto">
+    <div class="px-5 py-4 flex items-center justify-between border-b border-white/15">
+      <div>
+        <span class="font-mono text-[10px] text-volt uppercase tracking-widest">Production build</span>
+        <h3 id="aTitle" class="text-lg font-extrabold">API stack</h3>
+      </div>
+      <button data-close class="w-10 h-10 rounded-lg bg-white/10 hover:bg-volt hover:text-onyx grid place-items-center transition" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="px-5 pt-4 text-sm text-neutral-300">This demo runs fully in the browser. These are the integrations planned for the real app.</p>
+    <ul id="apiList" class="p-5 pt-3 space-y-2.5"></ul>
+  </div>
+</div>
+
+<div id="upiModal" class="overlay fixed inset-0 z-[55] flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="uTitle">
+  <div class="scrim absolute inset-0 bg-onyx/65" data-close></div>
+  <div class="pop relative w-full sm:max-w-sm bg-stoneBg border border-onyx rounded-t-2xl sm:rounded-2xl shadow-[6px_6px_0_#D4FF00] overflow-hidden">
+    <div class="px-5 py-4 bg-onyx text-white flex items-center justify-between">
+      <div><span class="font-mono text-[10px] text-volt uppercase tracking-widest">Pay with any UPI app</span><h3 id="uTitle" class="text-lg font-extrabold">Pay <span id="upiAmt" class="font-mono"></span></h3></div>
+      <button data-close class="w-10 h-10 rounded-lg bg-white/10 hover:bg-volt hover:text-onyx grid place-items-center transition" aria-label="Cancel payment"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="p-5 space-y-3">
+      <a id="upiLink" href="#" class="block w-full text-center py-3.5 rounded-xl bg-volt border border-onyx font-extrabold shadow-[3px_3px_0_#121212]">Open GPay / PhonePe / Paytm →</a>
+      <p class="text-sm text-neutral-600">On a laptop? Send the amount to <b id="upiId" class="font-mono text-onyx"></b> from your phone.</p>
+      <button id="upiDone" class="w-full py-3 rounded-xl bg-white border border-onyx font-extrabold hover:bg-onyx hover:text-volt transition">I've paid</button>
+      <p class="font-mono text-[11px] text-neutral-500">UPI payments aren't verified automatically: the owner confirms receipt before handover. Add a Razorpay test key in js/config.js for card/UPI checkout.</p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" class="fixed left-1/2 bottom-4 z-[60] bg-onyx text-white rounded-xl pl-2 pr-4 py-2 flex items-center gap-3 shadow-[3px_3px_0_#D4FF00] max-w-[92vw]">
+  <span class="bg-volt text-onyx w-8 h-8 rounded-lg grid place-items-center shrink-0"><svg class="ico"><use href="#i-check"/></svg></span><span id="toastTxt" class="text-sm font-semibold"></span>
+</div>
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5.2 3.4 9.4 8 11 4.6-1.6 8-5.8 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  </defs>
+</svg>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/art.js"></script>
+<script src="js/payment.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
