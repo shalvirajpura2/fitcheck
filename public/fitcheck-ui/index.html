@@ -30,7 +30,9 @@ tailwind.config={theme:{extend:{
       <svg class="ico absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500"><use href="#i-search"/></svg>
       <input data-search type="search" placeholder="Search Jordans, jackets, @handles, areas…" class="w-full pl-10 pr-4 py-2 bg-white border border-onyx rounded-xl font-medium placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-volt">
     </label>
+    <nav class="hidden lg:flex items-center gap-1" aria-label="FitCheck app"><a href="/" class="px-3 py-2 rounded-xl font-bold text-sm hover:bg-white border border-transparent hover:border-onyx transition">browse</a><a href="/map" class="px-3 py-2 rounded-xl font-bold text-sm hover:bg-white border border-transparent hover:border-onyx transition">map</a><a href="/stylist" class="px-3 py-2 rounded-xl font-bold text-sm hover:bg-white border border-transparent hover:border-onyx transition">stylist</a><a href="/circle" class="px-3 py-2 rounded-xl font-bold text-sm hover:bg-white border border-transparent hover:border-onyx transition">circle</a><a href="/me" class="px-3 py-2 rounded-xl font-bold text-sm hover:bg-white border border-transparent hover:border-onyx transition">me</a></nav>
     <div class="flex items-center gap-2">
+      <a href="/" class="lg:hidden flex items-center px-3 py-2.5 rounded-xl bg-white border border-onyx font-bold text-xs sm:text-sm hover:bg-onyx hover:text-volt transition">← App</a>
       <button id="apiBtn" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white border border-onyx font-bold text-xs sm:text-sm hover:bg-onyx hover:text-volt transition" aria-haspopup="dialog">
         <svg class="ico"><use href="#i-code"/></svg><span>API Stack</span>
       </button>
