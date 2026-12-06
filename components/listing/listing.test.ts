@@ -44,7 +44,7 @@ test("describeSchema rejects bad data", () => {
 });
 
 test("listingSchema validates publish payload", () => {
-  const { is_outfit: _, size_guess, ...rest } = example;
+  const { size_guess, ...rest } = example;
   const ok = { ...rest, size: size_guess, area: "Navrangpura", photo_url: "https://x.supabase.co/storage/v1/object/public/outfit-photos/u/a.jpg" };
   assert.equal(listingSchema.safeParse(ok).success, true);
   assert.equal(listingSchema.safeParse({ ...ok, area: "Mumbai" }).success, false);
