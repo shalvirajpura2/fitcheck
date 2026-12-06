@@ -7,7 +7,7 @@ import { z } from "zod";
 export type AiResult<T> = { ok: true; data: T } | { ok: false; reason: "rate_limit" | "invalid" | "error"; message: string };
 
 export const AI_FALLBACK = {
-  rate_limit: "our stylist is on a chai break ☕ try again in a minute",
+  rate_limit: "the ai is on a chai break ☕ try again in a minute",
   invalid: "the ai got a bit confused 😵‍💫 try again?",
   error: "ai is taking a breather — the rest of the app still works",
 } as const;
