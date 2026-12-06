@@ -28,28 +28,31 @@ const PEOPLE = [
   ["nb_ananya", "Ananya", "S", "Maninagar"],
 ] as const;
 
-type Seed = [owner: string, title: string, category: string, size: string, price: number, deposit: number, occasions: string[], tags: string[], area: string, care: string];
+// photos: free unsplash images (unsplash license), titled to match what each photo shows.
+// some are shared with the static rent page in public/fitcheck-ui.
+const U = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&h=1000&q=75`;
+type Seed = [owner: string, title: string, category: string, size: string, price: number, deposit: number, occasions: string[], tags: string[], area: string, care: string, photo: string];
 const OUTFITS: Seed[] = [
-  ["meera", "Mirror-work chaniya choli", "lehenga", "S", 450, 1500, ["navratri", "festive"], ["mirror-work", "colourful", "traditional"], "Paldi", "Dry clean. Store flat so mirrors don't crack."],
-  ["riya", "Mint chikankari kurta set", "kurta_set", "M", 300, 1000, ["mehendi", "sangeet", "festive"], ["pastel", "chikankari", "minimal"], "Navrangpura", "Gentle hand wash cold. Steam, don't iron on embroidery."],
-  ["nb_tara", "Blush sequin kurta-jacket set", "kurta_set", "M", 550, 2000, ["sangeet", "wedding", "party"], ["pastel", "sequin", "glam"], "Bodakdev", "Dry clean only. Turn inside out to store."],
-  ["kabir", "Black bandhgala", "suit", "L", 800, 3000, ["wedding", "formal"], ["classic", "monochrome", "sharp"], "Satellite", "Dry clean. Hang on a wide shoulder hanger."],
-  ["nb_vihaan", "Ivory sherwani with gold thread", "sherwani", "L", 1500, 5000, ["wedding"], ["ivory", "embroidered", "regal"], "Thaltej", "Dry clean only. Keep away from perfume."],
-  ["isha", "Lilac organza saree", "saree", "free_size", 600, 2000, ["sangeet", "wedding", "festive"], ["pastel", "sheer", "elegant"], "Vastrapur", "Dry clean. Low-heat iron with a cloth on top."],
-  ["zoya", "Emerald velvet bandhgala", "indo_western", "M", 1000, 3500, ["sangeet", "wedding", "party"], ["jewel-tone", "velvet", "glam"], "Prahlad Nagar", "Dry clean. Steam only, never press velvet."],
-  ["nb_ananya", "Maroon velvet indo-western set", "indo_western", "S", 900, 3000, ["sangeet", "wedding", "festive"], ["jewel-tone", "velvet", "festive"], "Maninagar", "Dry clean. Steam only."],
-  ["dev", "Sunshine yellow kurta set", "kurta_set", "M", 250, 800, ["mehendi", "sangeet", "festive"], ["bright", "cotton", "minimal"], "Chandkheda", "Machine wash cold, dry in shade."],
-  ["meera", "Pastel printed co-ord", "co_ord", "M", 350, 1200, ["sangeet", "party", "college_fest"], ["pastel", "printed", "breezy"], "Bopal", "Hand wash cold."],
-  ["zoya", "Black satin slip dress", "dress", "S", 500, 1800, ["party", "date"], ["monochrome", "satin", "minimal"], "Vastrapur", "Hand wash cold, hang dry."],
-  ["arjun", "Denim oversized jacket", "jacket", "L", 150, 600, ["casual", "college_fest"], ["denim", "oversized", "street"], "Navrangpura", "Machine wash inside out."],
-  ["nb_tara", "Red banarasi silk saree", "saree", "free_size", 900, 3500, ["wedding", "festive"], ["red", "silk", "traditional"], "Paldi", "Dry clean only. Fold in muslin."],
-  ["neel", "Grey pinstripe suit", "suit", "M", 1000, 4000, ["formal", "wedding"], ["classic", "sharp", "monochrome"], "Satellite", "Dry clean. Hang immediately after wearing."],
-  ["isha", "Neon co-ord set", "co_ord", "S", 400, 1200, ["party", "college_fest"], ["neon", "bold", "street"], "Bodakdev", "Machine wash cold, separately."],
-  ["riya", "Peach anarkali", "kurta_set", "L", 550, 1800, ["mehendi", "festive", "sangeet"], ["pastel", "flowy", "traditional"], "Thaltej", "Dry clean recommended."],
-  ["dev", "Navy nehru jacket set", "indo_western", "XL", 700, 2500, ["wedding", "festive", "sangeet"], ["classic", "embroidered", "sharp"], "Maninagar", "Dry clean only."],
-  ["nb_ananya", "Bandhani lehenga", "lehenga", "M", 800, 2800, ["navratri", "festive"], ["colourful", "bandhani", "traditional"], "Chandkheda", "Dry clean. Colours may bleed, never soak."],
-  ["arjun", "White kurta with mirror jacket", "indo_western", "M", 450, 1500, ["navratri", "sangeet", "festive"], ["mirror-work", "white", "festive"], "Prahlad Nagar", "Kurta machine wash; jacket dry clean."],
-  ["neel", "Lime party blazer", "jacket", "M", 600, 2000, ["party", "date", "formal"], ["bold", "sharp", "statement"], "Bopal", "Dry clean. Steam out creases."],
+  ["meera", "Mirror-work navratri chaniya choli", "lehenga", "S", 450, 1500, ["navratri", "festive"], ["mirror-work", "colourful", "traditional"], "Paldi", "Dry clean. Store flat so mirrors don't crack.", U("1605029271330-95970e826af3")],
+  ["riya", "Green silk saree with pink blouse", "saree", "free_size", 300, 1000, ["mehendi", "sangeet", "festive"], ["green", "silk", "minimal"], "Navrangpura", "Dry clean. Low-heat iron with a cloth on top.", U("1771654805161-442c6aab7b55")],
+  ["nb_tara", "Pink festive kurta set", "kurta_set", "M", 550, 2000, ["sangeet", "wedding", "festive"], ["pastel", "festive", "classic"], "Bodakdev", "Gentle hand wash cold. Dry in shade.", U("1774438025056-daad282cd7ac")],
+  ["kabir", "Grey check blazer suit", "suit", "L", 800, 3000, ["wedding", "formal"], ["classic", "monochrome", "sharp"], "Satellite", "Dry clean. Hang on a wide shoulder hanger.", U("1593030089683-a9841767a610")],
+  ["nb_vihaan", "Black faux-leather biker jacket", "jacket", "L", 350, 1500, ["party", "date", "casual"], ["monochrome", "leather", "street"], "Thaltej", "Wipe clean. Never machine wash.", U("1551028719-00167b16eac5")],
+  ["isha", "Pink net bridal lehenga", "lehenga", "S", 1200, 4000, ["wedding", "sangeet"], ["pink", "net", "bridal"], "Vastrapur", "Dry clean only. Store in a muslin bag.", U("1732508529169-8f825220e13a")],
+  ["zoya", "Cream embroidered silk sherwani", "sherwani", "M", 1000, 3500, ["wedding", "sangeet"], ["cream", "embroidered", "regal"], "Prahlad Nagar", "Dry clean only. Keep away from perfume.", U("1756376748107-12c98ec6b969")],
+  ["nb_ananya", "White sherwani with red dupatta", "sherwani", "L", 1500, 5000, ["wedding", "sangeet", "festive"], ["ivory", "embroidered", "regal"], "Maninagar", "Dry clean only. Dupatta separately.", U("1760080838961-4208536db385")],
+  ["dev", "Light blue cotton kurta", "kurta_set", "M", 250, 800, ["mehendi", "sangeet", "festive"], ["pastel", "cotton", "minimal"], "Chandkheda", "Machine wash cold, dry in shade.", U("1744208525808-66c60e0ea68c")],
+  ["meera", "Mustard hoodie and jogger co-ord", "co_ord", "M", 320, 1000, ["college_fest", "party", "casual"], ["mustard", "comfy", "street"], "Bopal", "Machine wash cold, inside out.", U("1515886657613-9f3515b0c78f")],
+  ["zoya", "Black satin slip dress", "dress", "S", 500, 1800, ["party", "date"], ["monochrome", "satin", "minimal"], "Vastrapur", "Hand wash cold, hang dry.", U("1750064161409-5cc34e5f7367")],
+  ["arjun", "Light denim jacket and jeans fit", "jacket", "L", 150, 600, ["casual", "college_fest"], ["denim", "oversized", "street"], "Navrangpura", "Machine wash inside out.", U("1675442141177-b99b70652416")],
+  ["nb_tara", "Red bridal lehenga with gold work", "lehenga", "M", 900, 3500, ["wedding", "festive"], ["red", "embroidered", "traditional"], "Paldi", "Dry clean only. Fold in muslin.", U("1722952908681-944d47e45853")],
+  ["neel", "Navy satin midi dress", "dress", "M", 600, 2000, ["party", "date", "formal"], ["navy", "satin", "elegant"], "Satellite", "Hand wash cold. Steam, don't iron.", U("1704775991534-563c1d548f88")],
+  ["isha", "Rust satin bomber jacket", "jacket", "S", 390, 1400, ["party", "college_fest", "casual"], ["rust", "satin", "street"], "Bodakdev", "Hand wash cold.", U("1591047139829-d91aecb6caea")],
+  ["riya", "Maroon velvet lehenga", "lehenga", "L", 1100, 4000, ["wedding", "sangeet"], ["maroon", "velvet", "embroidered"], "Thaltej", "Dry clean. Steam only, never press velvet.", U("1697347815876-924f6a358ee2")],
+  ["dev", "Powder-blue longline coat", "jacket", "M", 380, 1300, ["date", "formal", "casual"], ["pastel", "longline", "classic"], "Maninagar", "Dry clean recommended.", U("1539109136881-3be0616acf4b")],
+  ["nb_ananya", "Red and gold bridal lehenga", "lehenga", "M", 1300, 4500, ["wedding"], ["red", "gold", "bridal"], "Chandkheda", "Dry clean only. Colours may bleed, never soak.", U("1762201698238-bf412e297016")],
+  ["arjun", "Denim jacket and jeans set", "co_ord", "L", 250, 900, ["casual", "college_fest"], ["denim", "classic", "street"], "Prahlad Nagar", "Machine wash cold, separately.", U("1708523842501-1619478cea1f")],
+  ["neel", "Volt training sneakers", "other", "free_size", 260, 1200, ["college_fest", "casual", "party"], ["neon", "sporty", "street"], "Bopal", "Wipe clean. Air dry, no machine.", U("1606107557195-0e29a4b5b4aa")],
 ];
 
 const FRIENDS: [string, string][] = [
@@ -112,10 +115,10 @@ async function main() {
   check(await db.from("friendships").insert(fr), "friendships");
 
   // 4. outfits
-  const rows = OUTFITS.map(([owner, title, category, size, price, deposit, occasions, tags, area, care], i) => ({
+  const rows = OUTFITS.map(([owner, title, category, size, price, deposit, occasions, tags, area, care, photo], i) => ({
     owner_id: ids[owner], title, category, size, price_per_day: price, deposit, occasions, style_tags: tags,
     care_notes: care, area, ...jitter(area),
-    photo_url: `/seed/outfit-${String(i + 1).padStart(2, "0")}.svg`,
+    photo_url: photo,
     created_at: hoursAgo(24 * (OUTFITS.length - i)),
   }));
   const { data: outfits, error: oErr } = await db.from("outfits").insert(rows).select("id");
