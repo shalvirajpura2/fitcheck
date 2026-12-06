@@ -173,7 +173,7 @@ NEXT_PUBLIC_DEMO_MODE=true
 1. create a project (the Mumbai region is closest).
 2. open **SQL editor** and run all of `supabase/schema.sql`. it is safe to re-run. it creates the tables, the exclusion constraint, triggers, RLS policies and the public `outfit-photos` bucket.
 3. for Google sign-in: **Authentication → Providers → Google**, paste the OAuth client id and secret. in Google Cloud, set the redirect URI to `https://<project-ref>.supabase.co/auth/v1/callback`.
-4. **Authentication → URL configuration**: site URL `http://localhost:3000`, and add the redirect `http://localhost:3000/auth/callback`.
+4. **Authentication → URL configuration**: set the site URL to your deployed URL (or `http://localhost:3000` locally) and add every callback to the redirect list: `http://localhost:3000/auth/callback` and `https://<your-app>.vercel.app/auth/callback`. if a callback is missing, Supabase sends users to the site URL instead.
 
 ### 5. seed and run
 
@@ -268,7 +268,7 @@ neubrutalism: black and white plus exactly one colour, lime `#d4ff00`.
 
 this was built in one day at the GIFT City Claude Code Build Day. claude code wrote the spec first, then the shared foundation, then split the six features across six parallel subagents, each on its own `feat/` branch and git worktree with a written ownership contract, and merged and fixed them on `dev`. the full session is in [`claude-sessions/`](claude-sessions/) (secrets and emails redacted).
 
-`prototype/fitcheck-ui/` is a separate static ui prototype (rent/buy flow with razorpay test mode and upi). it is not wired into the next.js app, which has no payments by design.
+`public/fitcheck-ui/` is a separate static rent/buy page (razorpay test mode and upi), linked from the app's nav. the next.js app itself takes no payments.
 
 ---
 
