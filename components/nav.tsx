@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, Map, Users, User, LayoutGrid, Plus } from "lucide-react";
+import { Sparkles, Map, Users, User, LayoutGrid, Plus, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const TABS = [
@@ -10,6 +10,8 @@ const TABS = [
   { href: "/stylist", label: "stylist", icon: Sparkles },
   { href: "/circle", label: "circle", icon: Users },
   { href: "/me", label: "me", icon: User },
+  // static rent/buy page in public/fitcheck-ui (plain <a>, not <Link>)
+  { href: "/fitcheck-ui/index.html", label: "rent", icon: ShoppingBag, external: true },
 ];
 
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href));
@@ -25,11 +27,17 @@ export function Nav() {
             fit<span className="hl">check</span>
           </Link>
           <nav className="flex gap-1">
-            {TABS.map((t) => (
-              <Link key={t.href} href={t.href} className="chip border-transparent" data-on={isActive(path, t.href)}>
-                {t.label}
-              </Link>
-            ))}
+            {TABS.map((t) =>
+              t.external ? (
+                <a key={t.href} href={t.href} className="chip border-transparent">
+                  {t.label}
+                </a>
+              ) : (
+                <Link key={t.href} href={t.href} className="chip border-transparent" data-on={isActive(path, t.href)}>
+                  {t.label}
+                </Link>
+              ),
+            )}
           </nav>
           <Link href="/list" className="chip ml-auto bg-black text-white shadow-[3px_3px_0_0_#d4ff00]">
             <Plus className="size-4" /> list a fit
@@ -46,17 +54,25 @@ export function Nav() {
         <Plus className="size-7" strokeWidth={3} />
       </Link>
       <nav className="fixed inset-x-0 bottom-0 z-[1000] border-t-2 border-black bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
-        <ul className="grid grid-cols-5">
+        <ul className="grid grid-cols-6">
           {TABS.map((t) => {
-            const on = isActive(path, t.href);
+            const on = !t.external && isActive(path, t.href);
+            const inner = (
+              <>
+                <span className={cn("grid h-7 w-12 place-items-center rounded-full", on && "border-2 border-black bg-lime")}>
+                  <t.icon className="size-5" strokeWidth={on ? 2.75 : 2} />
+                </span>
+                {t.label}
+              </>
+            );
+            const cls = "flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold";
             return (
               <li key={t.href}>
-                <Link href={t.href} className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold">
-                  <span className={cn("grid h-7 w-12 place-items-center rounded-full", on && "border-2 border-black bg-lime")}>
-                    <t.icon className="size-5" strokeWidth={on ? 2.75 : 2} />
-                  </span>
-                  {t.label}
-                </Link>
+                {t.external ? (
+                  <a href={t.href} className={cls}>{inner}</a>
+                ) : (
+                  <Link href={t.href} className={cls}>{inner}</Link>
+                )}
               </li>
             );
           })}
