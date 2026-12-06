@@ -7,7 +7,7 @@ import { z } from "zod";
 export type AiResult<T> = { ok: true; data: T } | { ok: false; reason: "rate_limit" | "invalid" | "error"; message: string };
 
 export const AI_FALLBACK = {
-  rate_limit: "our stylist is on a chai break ☕ try again in a minute",
+  rate_limit: "the ai is on a chai break ☕ try again in a minute",
   invalid: "the ai got a bit confused 😵‍💫 try again?",
   error: "ai is taking a breather — the rest of the app still works",
 } as const;
@@ -29,7 +29,9 @@ export async function askJson<S extends z.ZodType>(opts: AskOptions<S>): Promise
   if (!process.env.GEMINI_API_KEY) return fail("error");
   client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-  const jsonSchema = z.toJSONSchema(opts.schema, { target: "draft-7" });
+  // gemini only needs the schema body, not the $schema dialect marker
+  const { $schema: _dialect, ...jsonSchema } = z.toJSONSchema(opts.schema, { target: "draft-7" });
+  void _dialect;
   let prompt = opts.prompt;
 
   for (let attempt = 0; attempt < 2; attempt++) {

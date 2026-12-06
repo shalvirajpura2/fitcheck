@@ -74,7 +74,7 @@ export function FilterBar({ filters, today, className }: { filters: Filters; tod
       </div>
 
       <Sheet open={panel !== null} onOpenChange={(o) => !o && setPanel(null)}>
-        <SheetContent side="bottom" className="z-[1001] max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t-2 border-black">
+        <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t-2 border-black">
           <div className="mx-auto w-full max-w-lg">
             <SheetHeader>
               <SheetTitle className="text-xl font-bold">{panel && TITLES[panel]}</SheetTitle>
