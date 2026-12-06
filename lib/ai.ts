@@ -16,6 +16,9 @@ const MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
 // tried in order when a model is overloaded (503), missing (404) or too slow
 const MODELS = [...new Set([MODEL, "gemini-flash-lite-latest", "gemini-2.5-flash"])];
 const TIMEOUT_MS = 15_000;
+// remember overloaded models for a while so every call doesn't wait on them first
+const COOLDOWN_MS = 5 * 60_000;
+const downUntil = new Map<string, number>();
 let client: GoogleGenAI | null = null;
 
 type AskOptions<S extends z.ZodType> = {
@@ -36,7 +39,9 @@ export async function askJson<S extends z.ZodType>(opts: AskOptions<S>): Promise
   const { $schema: _dialect, ...jsonSchema } = z.toJSONSchema(opts.schema, { target: "draft-7" });
   void _dialect;
   let prompt = opts.prompt;
-  let m = 0;
+  // start at the first model that isn't cooling down (fall back to the last one)
+  let m = MODELS.findIndex((x) => (downUntil.get(x) ?? 0) < Date.now());
+  if (m < 0) m = MODELS.length - 1;
 
   for (let attempt = 0; attempt < MODELS.length + 1; attempt++) {
     const model = MODELS[m];
@@ -66,6 +71,7 @@ export async function askJson<S extends z.ZodType>(opts: AskOptions<S>): Promise
       const msg = e instanceof Error ? e.message : String(e);
       if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(msg)) return fail("rate_limit");
       const unavailable = status === 503 || status === 404 || status === 500 || /aborted|timeout|UNAVAILABLE/i.test(msg);
+      if (unavailable) downUntil.set(model, Date.now() + COOLDOWN_MS);
       if (unavailable && m < MODELS.length - 1) {
         console.warn(`[ai] ${model} unavailable (${status || "timeout"}), trying ${MODELS[m + 1]}`);
         m++;

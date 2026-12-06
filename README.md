@@ -118,7 +118,7 @@ lib/
 supabase/schema.sql              tables, constraints, triggers, RLS, storage bucket
 scripts/seed.ts                  demo users, 20 outfits, friendships, bookings, hearts
 proxy.ts                         session refresh + sign-in gate on every request
-public/seed/                     placeholder outfit art and avatars
+public/seed/avatars/             demo user avatars (outfit photos are unsplash urls in the seed)
 docs/diagrams/                   the diagrams above (.excalidraw + .svg)
 ```
 
@@ -193,17 +193,17 @@ with `NEXT_PUBLIC_DEMO_MODE=true`, the login page shows a demo switcher. each de
 what the seed gives you:
 
 - **you are Aarav**: size M, Navrangpura. friends with Riya, Kabir, Isha, Dev, Meera, Arjun, Zoya and Neel. three "neighbours" (Tara, Vihaan, Ananya) own outfits but aren't friends and aren't in the switcher.
-- **Riya wore outfit #3** ("Blush sequin kurta-jacket set") about 3 weeks ago → radar *recently worn*.
-- **Kabir booked outfit #7** ("Emerald velvet bandhgala", size M) for today+14 to today+15 → radar *same outfit, same date* if you pick those days, *booked upcoming* otherwise.
-- **Isha booked outfit #8** ("Maroon velvet indo-western set") for today+14 → *same vibe, same date* for velvet indo-western picks.
+- **Riya wore outfit #3** ("Pink festive kurta set") about 3 weeks ago → radar *recently worn*.
+- **Kabir booked outfit #7** ("Cream embroidered silk sherwani", size M) for today+14 to today+15 → radar *same outfit, same date* if you pick those days, *booked upcoming* otherwise.
+- **Isha booked outfit #8** ("White sherwani with red dupatta") for today+14 → *same vibe, same date* for embroidered sherwani picks.
 - a handful of hearts and past bookings, so the circle feed isn't empty.
 
 try this:
 
 1. sign in as **Aarav** from the switcher.
 2. **list** something: `+ list`, upload a full-length outfit photo, check the pre-filled form, publish. it shows up on `/map`.
-3. **ask the stylist**: *"sangeet on <a date ~20 days from today>, size M, under 600"*. you should get 3 picks from the free candidates (#2, #3, #6, #9, #10), each with a reason.
-4. open **#7 Emerald velvet bandhgala** and pick Kabir's dates: the **radar** names Kabir and offers 2 alternatives.
+3. **ask the stylist**: *"sangeet on <a date ~20 days from today>, size M, under 600"*. you should get 3 picks from the free candidates (#2, #3, #9), each with a reason.
+4. open **#7 Cream embroidered silk sherwani** and pick Kabir's dates: the **radar** names Kabir and offers 2 alternatives.
 5. **book** an alternative for 2 days. check the rent total, deposit and return date, then find it in *me → my rentals*.
 6. switch to **Riya** and open `/circle`: Aarav's booking is in her feed. tap **rent the same vibe**.
 
@@ -276,7 +276,7 @@ this was built in one day at the GIFT City Claude Code Build Day. claude code wr
 
 - **verified live** against a real Supabase project and Gemini: demo sign-in, browse with filters, the map, the outfit page, the circle feed, and the ai stylist returning 3 real picks.
 - **not clicked through end to end yet:** publishing a listing from a real photo, confirming a booking, and seeing a radar warning in the booking sheet. they build, lint and pass unit tests, so treat steps 2, 4 and 5 of the walkthrough as the test plan, not a guarantee.
-- **seed photos are placeholder art** (simple SVGs in `public/seed/`), not real outfit photos.
+- **seed photos are free Unsplash images** (Unsplash license), hotlinked from images.unsplash.com and titled to match what each photo shows. avatars are simple SVG initials in `public/seed/avatars/`.
 - **no marker clustering** on the map yet. fine for 20 outfits, crowded for hundreds.
 - **no payments and no chat, by design.** you pay and arrange the handover in person, at a public spot.
 - one demo city (Ahmedabad), with pins at an area's centre plus up to ~600 m of random offset rather than real addresses.
