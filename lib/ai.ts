@@ -29,7 +29,9 @@ export async function askJson<S extends z.ZodType>(opts: AskOptions<S>): Promise
   if (!process.env.GEMINI_API_KEY) return fail("error");
   client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-  const jsonSchema = z.toJSONSchema(opts.schema, { target: "draft-7" });
+  // gemini only needs the schema body, not the $schema dialect marker
+  const { $schema: _dialect, ...jsonSchema } = z.toJSONSchema(opts.schema, { target: "draft-7" });
+  void _dialect;
   let prompt = opts.prompt;
 
   for (let attempt = 0; attempt < 2; attempt++) {
