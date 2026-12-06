@@ -1,0 +1,25 @@
+# never commit markdown (user rule) - docs live locally only
+*.md
+*.MD
+*.mdx
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# next / node
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log
+.claude/
